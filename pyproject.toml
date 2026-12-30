@@ -9,8 +9,8 @@ dependencies = [
     "certifi>=2026.10.18",  # dependabot patch for requests, cancel eMudhra intermediate CA cert issue
     "wheel>=0.46.2",
     # dependabot patch for django
-    "sqlparse>=0.6.0",
-    "Django>=6.0.8,<7",
+    "sqlparse>=0.6.1",
+    "Django>=6.1.4,<7",
     "django-environ",
     "django-geojson",
     # Platform-specific psycopg variants
