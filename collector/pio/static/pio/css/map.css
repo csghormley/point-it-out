@@ -140,9 +140,11 @@ body {
 	width:100%;
 }
 
-/* Hide default cursor when using custom OpenLayers drawing cursor */
-.ol-viewport {
-	cursor: none !important;
+/* map.js hides the viewport cursor while the drawing cursor icon is shown;
+   keep the system cursor on controls and popups */
+.ol-overlaycontainer-stopevent > *,
+.ol-overlaycontainer > * {
+	cursor: auto;
 }
 
 #map_status {

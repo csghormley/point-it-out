@@ -909,11 +909,9 @@ export class MapManager {
         this.map.on('moveend', this.onMoveEnd.bind(this));
 
         // Mouse cursor change over features
-        const mapViewport = this.map.getViewport();
-        mapViewport.addEventListener('mousemove', e => {
-            const pixel = this.map.getEventPixel(e);
-            const hit = this.map.forEachFeatureAtPixel(pixel, () => true);
-            mapViewport.style.cursor = hit ? 'context-menu' : '';
+        this.map.getViewport().addEventListener('mousemove', e => {
+            this.lastPointerEvent = e;
+            this.updateViewportCursor();
         });
 
 
@@ -1066,6 +1064,9 @@ export class MapManager {
      * @param {Object} evt - The move end event
      */
     onMoveEnd(evt) {
+        // Zooming can change whether the drawing cursor icon is shown
+        this.updateViewportCursor();
+
         const mapInfo = document.getElementById('map_info');
         if (mapInfo) {
 
@@ -1413,6 +1414,32 @@ export class MapManager {
                 feature.setStyle(this.mapMarkerStyleFunction.bind(this));
             }
         });
+    }
+
+    /**
+     * Set the system cursor for the map viewport based on the last pointer position.
+     * The system cursor is hidden only while getPointerStyle() draws the cursor icon.
+     */
+    updateViewportCursor() {
+        if (!this.lastPointerEvent) return;
+
+        const viewport = this.map.getViewport();
+        const pixel = this.map.getEventPixel(this.lastPointerEvent);
+
+        // Only consider survey points; the draw sketch under the pointer is also a feature
+        const hit = this.map.forEachFeatureAtPixel(pixel, () => true, {
+            layerFilter: layer => layer === this.points_vector
+        });
+
+        if (hit) {
+            viewport.style.cursor = 'context-menu';
+        } else if (this.draw_point.getActive() &&
+                   this.isValidProjID(this.projectid) &&
+                   this.getScale() >= this.config.min_px_km) {
+            viewport.style.cursor = 'none';
+        } else {
+            viewport.style.cursor = '';
+        }
     }
 
     /**
