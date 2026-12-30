@@ -1,5 +1,7 @@
 # MapSurvey - Spatial Data Entry Application
 
+NOTE: This project is being moved to Archived status since I'm not using it anymore.
+
 The MapSurvey application is a Django-based spatial data entry platform for collecting and visualizing geographic point data through interactive maps. It runs as a containerized service stack using Docker Compose.
 
 ## Documentation
@@ -127,7 +129,7 @@ Django dependency issues
 
 ## Resources
 
-Look at the aliases in ./docker-stack/alias - lots of shortcuts here that will help build situational awareness of the stack. 
+Look at the aliases in ./docker-stack/alias - lots of shortcuts here that will help build situational awareness of the stack.
 Stackoverflow usually has the answer
 See Docker.com for docker-compose.yml file directives and options.
 Djangoproject.com
